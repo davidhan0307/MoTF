@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoTF — 회원가입</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --green:#2d6a4f;--green-light:#b7e4c7;
+      --cream:#fafaf7;--sand:#f0ede4;--text:#1a1a1a;--muted:#6b6b6b;
+      --border:#e5e2d9;--white:#ffffff;
+      --kakao:#FEE500;--kakao-text:#191919;--naver:#03C75A;
+    }
+    body{font-family:'Noto Sans KR',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem}
+
+    .page{width:100%;max-width:420px;background:var(--white);border:0.5px solid var(--border);border-radius:16px;padding:2.5rem 2rem}
+
+    .logo{font-family:'Gowun Dodum',serif;font-size:1.6rem;color:var(--green);text-align:center;margin-bottom:0.3rem}
+    .tagline{font-size:12px;color:var(--muted);text-align:center;margin-bottom:1.8rem}
+
+    .step-bar{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:2rem}
+    .step-dot{width:8px;height:8px;border-radius:50%;background:var(--green-light)}
+    .step-dot.active{background:var(--green);width:22px;border-radius:4px}
+
+    .social-group{display:flex;flex-direction:column;gap:9px;margin-bottom:1.4rem}
+    .social-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;padding:11px;border-radius:8px;font-size:13px;font-family:inherit;font-weight:500;cursor:pointer;border:none;transition:opacity 0.15s}
+    .social-btn:hover{opacity:0.88}
+    .kakao-btn{background:var(--kakao);color:var(--kakao-text)}
+    .naver-btn{background:var(--naver);color:#fff}
+    .google-btn{background:var(--white);color:var(--text);border:0.5px solid var(--border)}
+
+    .divider-row{display:flex;align-items:center;gap:10px;margin-bottom:1.4rem}
+    .divider-line{flex:1;height:0.5px;background:var(--border)}
+    .divider-text{font-size:11px;color:var(--muted);white-space:nowrap}
+
+    .form-group{margin-bottom:1rem}
+    .form-label{font-size:12px;color:var(--muted);margin-bottom:5px;display:block}
+    .form-input{width:100%;padding:10px 12px;border-radius:7px;border:0.5px solid var(--border);background:var(--white);font-size:13px;font-family:inherit;color:var(--text);outline:none;transition:border-color 0.15s}
+    .form-input:focus{border-color:var(--green)}
+    .form-input::placeholder{color:#bbb}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+    .radio-group{display:flex;gap:8px}
+    .radio-option{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:7px;border:0.5px solid var(--border);background:var(--white);font-size:12px;cursor:pointer;transition:all 0.15s;color:var(--muted)}
+    .radio-option.selected{border-color:var(--green);background:#f0f9f4;color:var(--green)}
+
+    .agree-box{background:var(--sand);border-radius:8px;padding:12px;margin-bottom:1.2rem}
+    .agree-item{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted);padding:5px 0;cursor:pointer}
+    .agree-item.all{font-size:13px;color:var(--text);font-weight:500;border-bottom:0.5px solid var(--border);padding-bottom:10px;margin-bottom:4px}
+    .checkbox{width:16px;height:16px;min-width:16px;border-radius:4px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all 0.15s;font-size:10px;color:transparent}
+    .checkbox.checked{background:var(--green);border-color:var(--green);color:#fff}
+    .agree-link{color:var(--green);margin-left:auto;font-size:11px;text-decoration:none}
+
+    .submit-btn{width:100%;padding:13px;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:14px;font-family:inherit;font-weight:500;cursor:pointer;margin-bottom:1rem;transition:opacity 0.15s}
+    .submit-btn:hover{opacity:0.9}
+
+    .login-link{text-align:center;font-size:12px;color:var(--muted)}
+    .login-link a{color:var(--green);text-decoration:none;font-weight:500}
+
+    .back-link{text-align:center;margin-bottom:1.5rem}
+    .back-link a{font-size:12px;color:var(--muted);text-decoration:none}
+    .back-link a:hover{color:var(--green)}
+  </style>
+</head>
+<body>
+
+<div class="back-link"><a href="index.html">← MoTF 홈으로</a></div>
+
+<div class="page">
+  <div class="logo">MoTF</div>
+  <div class="tagline">MT를 더 쉽게, 더 즐겁게</div>
+
+  <div class="step-bar">
+    <div class="step-dot active"></div>
+    <div class="step-dot"></div>
+    <div class="step-dot"></div>
+  </div>
+
+  <div class="social-group">
+    <button class="social-btn kakao-btn" onclick="alert('카카오 앱 키 연동 후 사용 가능합니다.')">
+      <svg width="18" height="17" viewBox="0 0 18 17" fill="none"><path d="M9 0C4.029 0 0 3.134 0 7c0 2.493 1.647 4.678 4.125 5.946L3.164 17 7.8 13.857C8.191 13.9 8.593 13.923 9 13.923c4.971 0 9-3.134 9-7S13.971 0 9 0z" fill="#191919"/></svg>
+      카카오로 시작하기
+    </button>
+    <button class="social-btn naver-btn" onclick="alert('네이버 앱 키 연동 후 사용 가능합니다.')">
+      <span style="font-weight:900;font-size:15px;font-family:Arial,sans-serif">N</span>
+      네이버로 시작하기
+    </button>
+    <button class="social-btn google-btn" onclick="alert('Google 앱 키 연동 후 사용 가능합니다.')">
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z" fill="#34A853"/><path d="M3.964 10.707A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.039l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 6.293C4.672 4.166 6.656 3.58 9 3.58z" fill="#EA4335"/></svg>
+      Google로 시작하기
+    </button>
+  </div>
+
+  <div class="divider-row">
+    <div class="divider-line"></div>
+    <div class="divider-text">또는 이메일로 가입</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">이름</label>
+      <input class="form-input" type="text" placeholder="홍길동">
+    </div>
+    <div class="form-group">
+      <label class="form-label">닉네임</label>
+      <input class="form-input" type="text" placeholder="사용할 닉네임">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">이메일</label>
+    <input class="form-input" type="email" placeholder="example@email.com">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">비밀번호</label>
+    <input class="form-input" type="password" placeholder="8자 이상 입력">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">주로 사용하는 역할</label>
+    <div class="radio-group">
+      <div class="radio-option selected" onclick="selectRole(this)">MT 주최자</div>
+      <div class="radio-option" onclick="selectRole(this)">직판장 판매자</div>
+      <div class="radio-option" onclick="selectRole(this)">숙소 운영자</div>
+    </div>
+  </div>
+
+  <div class="agree-box">
+    <div class="agree-item all" onclick="toggleAll()">
+      <div class="checkbox checked" id="chk-all">✓</div>
+      전체 동의
+    </div>
+    <div class="agree-item" onclick="toggleChk('chk-1')">
+      <div class="checkbox checked" id="chk-1">✓</div>
+      [필수] 이용약관 동의
+      <a class="agree-link" href="#">보기</a>
+    </div>
+    <div class="agree-item" onclick="toggleChk('chk-2')">
+      <div class="checkbox checked" id="chk-2">✓</div>
+      [필수] 개인정보 처리방침
+      <a class="agree-link" href="#">보기</a>
+    </div>
+    <div class="agree-item" onclick="toggleChk('chk-3')">
+      <div class="checkbox" id="chk-3"></div>
+      [선택] 마케팅 수신 동의
+      <a class="agree-link" href="#">보기</a>
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="handleSubmit()">MoTF 시작하기</button>
+  <div class="login-link">이미 계정이 있으신가요? <a href="#">로그인</a></div>
+</div>
+
+<script>
+  function selectRole(el) {
+    document.querySelectorAll('.radio-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  function toggleChk(id) {
+    const el = document.getElementById(id);
+    const isChecked = el.classList.contains('checked');
+    if (isChecked) { el.classList.remove('checked'); el.textContent = ''; }
+    else { el.classList.add('checked'); el.textContent = '✓'; }
+    syncAll();
+  }
+  function syncAll() {
+    const c1 = document.getElementById('chk-1').classList.contains('checked');
+    const c2 = document.getElementById('chk-2').classList.contains('checked');
+    const c3 = document.getElementById('chk-3').classList.contains('checked');
+    const allEl = document.getElementById('chk-all');
+    if (c1 && c2 && c3) { allEl.classList.add('checked'); allEl.textContent = '✓'; }
+    else { allEl.classList.remove('checked'); allEl.textContent = ''; }
+  }
+  function toggleAll() {
+    const allEl = document.getElementById('chk-all');
+    const willCheck = !allEl.classList.contains('checked');
+    ['chk-all','chk-1','chk-2','chk-3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (willCheck) { el.classList.add('checked'); el.textContent = '✓'; }
+      else { el.classList.remove('checked'); el.textContent = ''; }
+    });
+  }
+  function handleSubmit() {
+    alert('회원가입이 완료되었습니다! 🎉');
+  }
+</script>
+</body>
+</html>
